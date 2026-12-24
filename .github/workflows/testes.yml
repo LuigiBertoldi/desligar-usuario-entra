@@ -1,0 +1,11 @@
+name: testes
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./testes/Testar.ps1; exit $LASTEXITCODE
+        shell: pwsh
